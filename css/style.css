@@ -1,0 +1,542 @@
+/* ==================================================
+   1. IMPORT FONT (WAJIB DI ATAS)
+   ================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lato:wght@400;700&display=swap");
+
+/* ==================================================
+   2. GLOBAL RESET & BASE BODY
+   ================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ini adalah style body dasar/default */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ==================================================
+   3. NAVBAR (Global untuk semua halaman)
+   ================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%; /* Pastikan lebar penuh */
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.navbar .nav-links {
+  display: flex;
+  list-style: none;
+}
+
+/* Selector dibuat lebih spesifik (.navbar .nav-links li) 
+  agar tidak bentrok dengan style <li> di halaman Latihan.
+*/
+.navbar .nav-links li {
+  margin-left: 1.5rem;
+  /* Reset style kartu dari halaman string */
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 0;
+  border-radius: 0;
+  transition: none;
+}
+
+.navbar .nav-links li:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.navbar .nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+  /* Reset style paragraf dari halaman string */
+  font-size: 1rem;
+  margin: 0;
+  border-left: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: #3498db;
+  border-bottom: 2px solid #3498db;
+}
+
+/* ==================================================
+   4. HALAMAN: INDEX (WELCOME)
+   ================================================== */
+/* Style ini HANYA akan aktif jika <body> 
+  memiliki class="page-index" 
+*/
+.page-index .welcome-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+
+.page-index .welcome-container h1 {
+  font-size: 3rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  border-right: 4px solid #3498db;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blinking-cursor 0.75s step-end infinite;
+}
+
+.page-index .welcome-container p {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+  max-width: 600px;
+}
+
+@keyframes blinking-cursor {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #3498db;
+  }
+}
+
+/* ==================================================
+   5. HALAMAN: STRING
+   ================================================== */
+/* Style body khusus untuk halaman string */
+.page-string {
+  background-color: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-string h1 {
+  color: #1a1a1a;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.page-string ol {
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+  max-width: 800px;
+}
+
+.page-string li {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 25px 30px;
+  margin-bottom: 25px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-string li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.page-string label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0056b3;
+  display: block;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #007bff;
+}
+
+.page-string p {
+  font-size: 1rem;
+  color: #444;
+  margin: 10px 0 10px 10px;
+  padding: 8px 12px;
+  background-color: #fdfdfd;
+  border-left: 4px solid #007bff;
+  border-radius: 0 4px 4px 0;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.page-string #formSentence {
+  font-family: "Georgia", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  border-left-color: #28a745;
+  color: #222;
+}
+
+/* ==================================================
+   6. HALAMAN: FUNCTION (DIPERBAIKI)
+   ================================================== */
+
+/* Ini HANYA mengatur warna latar belakang luar halaman */
+.page-function {
+  background-color: #f4f7f6; /* Latar belakang abu-abu sangat muda */
+}
+
+/* Ini adalah KARTU BARU untuk membungkus konten Anda */
+.function-card {
+  max-width: 800px;
+  margin: 20px auto; /* Konten di tengah, di bawah navbar */
+  background-color: #ffffff; /* Kartu utama putih */
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* Semua style di bawah ini sekarang diawali dengan .function-card 
+  (bukan .page-function lagi)
+*/
+.function-card h1 {
+  text-align: center;
+  color: #2c3e50;
+  border-bottom: 3px solid #4a90e2;
+  padding-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.function-card h3 {
+  font-size: 1.5rem;
+  color: #4a90e2;
+  margin-top: 35px;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.function-card div[id*="Jawaban"] {
+  background-color: #fdfdfd;
+  border: 1px solid #e0e0e0;
+  border-left: 5px solid #4a90e2;
+  padding: 20px;
+  border-radius: 0 8px 8px 0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+    Courier, monospace;
+  font-size: 1.1rem;
+  color: #d9534f;
+  line-height: 1.5;
+  min-height: 1.5em;
+}
+
+.function-card #contohJawaban {
+  border-left-color: #95a5a6;
+  color: #555;
+  font-style: italic;
+}
+
+.function-card #jawaban2 {
+  font-weight: bold;
+  font-size: 1.6rem;
+  color: #5cb85c;
+}
+
+.function-card #jawaban3 {
+  color: #333;
+  font-family: "Georgia", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  border-left-color: #f0ad4e;
+}
+
+/* ==================================================
+   7. HALAMAN: CONDITIONAL (DARK MODE)
+   ================================================== */
+/* Style body khusus untuk halaman conditional */
+.page-conditional {
+  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  background-color: #282c34;
+  color: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.page-conditional h1 {
+  font-family: "Cinzel", serif;
+  color: #d19a66;
+  font-size: 3rem;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(209, 154, 102, 0.4);
+  padding-top: 30px; /* <-- TAMBAHKAN BARIS INI */
+}
+
+.page-conditional h3 {
+  color: #abb2bf;
+  font-weight: 400;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #4b5263;
+  padding-bottom: 10px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.page-conditional #formConditional {
+  background-color: #3b4049;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 450px;
+  margin-bottom: 20px;
+}
+
+.page-conditional input[type="text"] {
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
+  padding: 14px 18px;
+  border: 1px solid #4b5263;
+  background-color: #2c3037;
+  color: #e0e0e0;
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.page-conditional input[type="text"]::placeholder {
+  color: #7a8290;
+}
+
+.page-conditional input[type="text"]:focus {
+  outline: none;
+  border-color: #d19a66;
+  box-shadow: 0 0 8px rgba(209, 154, 102, 0.3);
+}
+
+.page-conditional input[type="submit"] {
+  font-family: "Lato", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 18px;
+  background-color: #98c379;
+  color: #282c34;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.page-conditional input[type="submit"]:hover {
+  background-color: #a9d48a;
+  transform: translateY(-2px);
+}
+
+.page-conditional #jawaban {
+  width: 100%;
+  max-width: 450px;
+  margin-top: 20px;
+  background-color: #21252b;
+  border: 1px solid #4b5263;
+  border-left: 5px solid #61afef;
+  border-radius: 0 8px 8px 0;
+  padding: 25px;
+  min-height: 80px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.page-conditional #jawaban:empty {
+  padding: 0;
+  border: none;
+  min-height: 0;
+}
+
+/* === TAMBAHKAN KODE DI BAWAH INI === */
+
+/* Perbaikan Navbar Dark Mode */
+.page-conditional .navbar {
+  background-color: #3b4049; /* Samakan dengan background form */
+  box-shadow: none; /* Hilangkan bayangan terang */
+  border-bottom: 1px solid #4b5263; /* Garis pemisah tipis */
+}
+
+.page-conditional .navbar .logo {
+  color: #d19a66; /* Warna emas/tembaga (dari h1) */
+}
+
+.page-conditional .navbar .nav-links a {
+  color: #abb2bf; /* Warna teks abu-abu terang (dari h3) */
+  /* Hapus border bawah agar tidak bentrok */
+  border-bottom: 2px solid transparent;
+}
+
+.page-conditional .navbar .nav-links a:hover,
+.page-conditional .navbar .nav-links a.active {
+  color: #ffffff; /* Putih terang untuk aktif */
+  border-bottom: 2px solid #d19a66; /* Border emas (dari h1) */
+}
+
+/* ==================================================
+   8. HALAMAN: LOOPING
+   ================================================== */
+.page-looping {
+  background-color: #f0f4f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 30px;
+}
+
+.page-looping h1 {
+  color: #1a2b3c;
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.page-looping h3 {
+  font-size: 1.4rem;
+  color: #005a9c;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 5px;
+  width: 100%;
+  max-width: 650px;
+}
+
+.page-looping #example,
+.page-looping #jawaban1 {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+    Courier, monospace;
+  background-color: #2d2d2d;
+  color: #e0e0e0;
+  border-radius: 8px;
+  padding: 25px;
+  width: 100%;
+  max-width: 650px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #444;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.page-looping #example {
+  border-left: 6px solid #6c757d;
+}
+
+.page-looping #jawaban1 {
+  border-left: 6px solid #28a745;
+}
+
+.page-looping #jawaban1 strong {
+  color: #56cbf9;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ==================================================
+   9. HALAMAN: ARRAY
+   ================================================== */
+.page-array {
+  background-color: #f4f7f6;
+  padding-bottom: 40px;
+}
+
+.page-array .container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-array h1 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 2.8rem;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+.page-array h3 {
+  font-size: 1.6rem;
+  color: #34495e;
+  border-bottom: 3px solid #4a90e2;
+  padding-bottom: 10px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-array #jawaban1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.page-array .profile-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+  padding: 25px 30px;
+  border-top: 5px solid #4a90e2;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-array .profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.page-array .profile-card p {
+  margin: 14px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+.page-array .profile-card p:last-child {
+  border-bottom: none;
+}
+
+.page-array .profile-card .label {
+  font-weight: 600;
+  color: #333;
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.page-array .profile-card .label-nama {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
